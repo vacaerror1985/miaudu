@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIAUDU | Level 1 - Repaso básico del pasado simple</title>
+  <link rel="stylesheet" href="../estilos/style3.css">
+  <link rel="stylesheet" href="../estilos/navbar.css">
+</head>
+
+<body>
+  <!-- ===== NAVBAR ORIGINAL ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-left">
+      <div class="user-avatar" title="Perfil de Usuario">
+        <img src="../img/logo.PNG" alt="Usuario" id="userAvatar">
+        <div class="user-status"></div>
+      </div>
+
+      <div class="navbar-titles">
+        <a href="./menunivel.html" class="navbar-title active">Menú</a>
+                <a href="../html estudiantes/Carrusel2.html" class="navbar-title">Carrusel</a>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <button class="menu-toggle" id="menuToggle">
+        <div class="menu-dot"></div>
+        <div class="menu-dot"></div>
+        <div class="menu-dot"></div>
+      </button>
+    </div>
+
+    <div class="dropdown-menu" id="dropdownMenu">
+      <a href="#" class="dropdown-item">Cookie fish🐟 +2</a>
+      <a href="#" class="dropdown-item">Configuración⚙️</a>
+      <a href="../Perfil.html" class="dropdown-item">Perfil👤</a>
+      <a href="#" class="dropdown-item">Cerrar Sesión🔚</a>
+      <a href="../html estudiantes/Adoptame.html" class="dropdown-item">¡Adopta!🐈</a>
+    </div>
+  </nav>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="header-nivel">
+    <h1>Level 1 - Repaso básico del pasado simple 🐾</h1>
+  </header>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main class="level-content">
+    <h2>Miaudu ________ with his friends in the park yesterday.</h2>
+
+    <div class="container">
+      <!-- OPCIÓN 1 -->
+      <div class="esfera esfera1">
+        <a href="../Niveles/Bueno1.html">
+          <div class="bola" id="e1"></div>
+          <span class="texto">played</span>
+        </a>
+      </div>
+
+      <!-- OPCIÓN 2 -->
+      <div class="esfera esfera2">
+        <a href="../Niveles/Malo1.html">
+          <div class="bola" id="e2"></div>
+          <span class="texto">plays</span>
+        </a>
+      </div>
+
+      <!-- OPCIÓN 3 -->
+      <div class="esfera esfera3">
+        <a href="../Niveles/Malo1.html">
+          <div class="bola" id="e3"></div>
+          <span class="texto">is playing</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  
+
+ <!-- ===== SECCIÓN MALO (respuesta incorrecta) ===== -->
+<footer class="seccion-malo">
+  <div class="container-malo">
+    <img src="../img/Cat-Sad.png" alt="Gato triste" class="sad-cat">
+
+    <div class="texto-malo">
+      <h3 class="malo-text">Sorry!! But that wasn't the answer </h3>
+      <p class="mensaje-malo">¡Inténtalo de nuevo y ayuda a Miaudu a encontrar su pez galleta!</p>
+    </div>
+
+    <button class="retry-button" onclick="location.href='Level1.html'">Reintentar </button>
+  </div>
+</footer>
+
+
+
+
+
+
+
+  <!-- ===== SCRIPT MENU ===== -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const dropdown = document.getElementById("dropdownMenu");
+
+    menuToggle.addEventListener("click", () => {
+      dropdown.classList.toggle("show");
+    });
+
+    window.addEventListener("click", (e) => {
+      if (!menuToggle.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>

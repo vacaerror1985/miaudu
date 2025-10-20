@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../estilos/navbar.css">
+    <title>MIAUDU</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #e2e07a 0%, #c470a1 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+ 
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <div class="user-avatar" title="Perfil de Usuario">
+                <img src="../img/logo.PNG" alt="Usuario" id="userAvatar">
+                <div class="user-status"></div>
+            </div>
+
+            <div class="navbar-titles">
+                <a href="../Niveles/menunivel.html" class="navbar-title active">Menu</a>
+                <a href="../html estudiantes/verificación.html" class="navbar-title">Login</a>
+                <a href="../html estudiantes/Carrusel2.html" class="navbar-title">Carrusel</a>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <button class="menu-toggle" id="menuToggle">
+                <div class="menu-dot"></div>
+                <div class="menu-dot"></div>
+                <div class="menu-dot"></div>
+            </button>
+        </div>
+
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a href="#" class="dropdown-item">Cookie fish🐟 +2</a>
+            <a href="#" class="dropdown-item">Configuración⚙️</a>
+            <a href="../Perfil/index.html" class="dropdown-item">Perfil👤</a>
+            <a href="verificación.html" class="dropdown-item">Cerrar Sesión🔚</a>
+            <a href="../html estudiantes/Adoptame.html" class="dropdown-item">¡Adopta!🐈 </a>
+        </div>
+    </nav>
+
+    <div style="padding: 20px; color: white; text-align: center;">
+    </div>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        const userAvatar = document.getElementById('userAvatar');
+        const navbarTitles = document.querySelectorAll('.navbar-title');
+
+        // Efecto de scroll en navbar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle menú desplegable
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', (e) => {
+            if (!navbar.contains(e.target)) {
+                dropdownMenu.classList.remove('active');
+            }
+        });
+
+        // Navegación activa
+        navbarTitles.forEach(title => {
+            title.addEventListener('click', (e) => {
+                e.preventDefault();
+                navbarTitles.forEach(t => t.classList.remove('active'));
+                title.classList.add('active');
+            });
+        });
+
+        // Funcionalidad del avatar
+        userAvatar.addEventListener('click', () => {
+
+            const img = document.createElement("img");
+            img.src = "/img/logo1..jpeg";
+            
+            const avatars = [
+                img,
+                '/img/logo2..jpeg',
+                '/img/logo3..jpeg',
+                '/img/logo4.jpeg',
+                '/img/logo5.jpeg',
+                '/img/logo6.jpeg'
+                
+            ];
+            const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
+            userAvatar.src = randomAvatar;
+            
+            userAvatar.parentElement.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                userAvatar.parentElement.style.transform = '';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
+
+
+
+<head>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #deeb96 0%, #db83cd 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            background: #000;
+            
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 800%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-slide {
+            width: 12.5%;
+            height: 100%;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .carousel-slide.active img {
+            transform: scale(1.05);
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 30px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide.active .carousel-overlay {
+            transform: translateY(0);
+        }
+
+        .carousel-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-description {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-nav:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-nav.prev {
+            left: 20px;
+        }
+
+        .carousel-nav.next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .indicator::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            transition: border-color 0.3s ease;
+        }
+
+        .indicator.active::after {
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .carousel-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            transition: width 4s linear;
+            z-index: 10;
+        }
+
+        .carousel-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .carousel-slide.active .carousel-title,
+        .carousel-slide.active .carousel-description {
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        .carousel-slide.active .carousel-description {
+            animation-delay: 0.2s;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-container {
+                width: 95%;
+                height: 400px;
+            }
+            
+            .carousel-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .carousel-title {
+                font-size: 20px;
+            }
+            
+            .carousel-description {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <div class="carousel-wrapper">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slide active">
+                    <a href="../Niveles/menunivel.html"><img src="../img/level 1.PNG.png" alt="Level 1"></a>
+                    <div class="carousel-overlay">
+                        <div class="carousel-title">Pasado simple</div>
+                        <div class="carousel-description">En este nivel, veremos una pequeña introducción sobre uno de los tiempos verbales:"El pasado simple".</div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <a href="../Pasado continuo/Pasadocontinuo.html"><img src="../img/level 2.PNG" alt="Level 2"></a>
+                    
+                    <div class="carousel-overlay">
+                        <div class="carousel-title">Pasado continuo</div>
+                        <div class="carousel-description">En este nivel, veremos una pequeña introducción sobre uno de los tiempos verbales:"El pasado continuo".</div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <a href="../Niveles/menunivel.html"><img src="../img/level 3.PNG" alt="Level 3"></a>
+                    <div class="carousel-overlay">
+                        <div class="carousel-title">Pasado participio</div>
+                        <div class="carousel-description">En este nivel, veremos una pequeña introducción sobre uno de los tiempos verbales:"El pasado participio".</div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <a href="Paginajuegos.html"><img src="../img/image.png" alt="Vocabulario"></a>
+                    <div class="carousel-overlay">
+                        <div class="carousel-title">Tus juegos</div>
+                        <div class="carousel-description">En este apartado, encontraras unos juegos exclusivamente para ti, en los cuales podras aplicar tus habilidades de comprensión.</div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <a href="../html estudiantes/Metas.html"> <img src="../img/metas.PNG" alt="Metas"></a>
+                    <div class="carousel-overlay">
+                        <div class="carousel-title">Tus Metas</div>
+                        <div class="carousel-description">En este apartado podras encontrar, visualizar y anotar tus metas propuestas por cada mes, y al final, observar si lograste cumplir con el objetivo.</div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <a href="../html estudiantes/Quienes somos2.html"><img src="../img/quienes somos.PNG" alt="Quienes Somos"></a>
+                    <div class="carousel-overlay">
+                        <div class="carousel-title">Conocenos</div>
+                        <div class="carousel-description">Aquí, podras conocer un poco sobre los creadores de MIAUDU EDUCATION y su proceso para elaborar esta maravillosa página para ti.</div>
+                    </div>
+                </div>
+
+         <button class="carousel-nav prev" onclick="changeSlide(-1)">←</button>
+         <button class="carousel-nav next" onclick="changeSlide(1)">→</button>
+   
+       <div class="carousel-indicators">
+            <span class="indicator active" onclick="goToSlide(0)"></span>
+            <span class="indicator" onclick="goToSlide(1)"></span>
+            <span class="indicator" onclick="goToSlide(2)"></span>
+            <span class="indicator" onclick="goToSlide(3)"></span>
+            <span class="indicator" onclick="goToSlide(4)"></span>
+            <span class="indicator" onclick="goToSlide(5)"></span>
+            <span class="indicator" onclick="goToSlide(6)"></span>
+             <span class="indicator" onclick="goToSlide(7)"></span>
+        </div>
+
+        <div class="carousel-progress" id="progressBar"></div>
+        <div class="carousel-counter" id="counter">1 / 6</div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 6;
+        const track = document.getElementById('carouselTrack');
+        const indicators = document.querySelectorAll('.indicator');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const progressBar = document.getElementById('progressBar');
+        const counter = document.getElementById('counter');
+        let autoSlideInterval;
+        let progressInterval;
+
+        function updateCarousel() {
+            // Mover el track
+            track.style.transform = `translateX(-${currentSlide * 12.5}%)`;
+            
+            // Actualizar indicadores
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+            
+            // Actualizar slides activos
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            
+            // Actualizar contador
+            counter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            // Reiniciar barra de progreso
+            resetProgressBar();
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            
+            updateCarousel();
+            resetAutoSlide();
+        }
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateCarousel();
+            resetAutoSlide();
+        }
+
+        function nextSlide() {
+            changeSlide(1);
+        }
+
+        function resetProgressBar() {
+            progressBar.style.transition = 'none';
+            progressBar.style.width = '0%';
+            
+            setTimeout(() => {
+                progressBar.style.transition = 'width 4s linear';
+                progressBar.style.width = '100%';
+            }, 50);
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextSlide, 4000);
+            resetProgressBar();
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        // Pausar en hover
+        const container = document.querySelector('.carousel-container');
+        container.addEventListener('mouseenter', () => {
+            clearInterval(autoSlideInterval);
+            progressBar.style.animationPlayState = 'paused';
+        });
+
+        container.addEventListener('mouseleave', () => {
+            startAutoSlide();
+        });
+
+        // Soporte para touch/swipe en móviles
+        let startX = 0;
+        let isDragging = false;
+
+        container.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+        });
+
+        container.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+        });
+
+        container.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            
+            const endX = e.changedTouches[0].clientX;
+            const diffX = startX - endX;
+            
+            if (Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    changeSlide(1);
+                } else {
+                    changeSlide(-1);
+                }
+            }
+            
+            isDragging = false;
+        });
+
+        // Controles de teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Inicializar
+        updateCarousel();
+        startAutoSlide();
+    </script>
+</body>
+</html>

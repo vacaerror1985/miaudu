@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="perfil.css">
+    <link rel="stylesheet" href="../estilos/navbar.css">
+    <title>Perfil de Usuario</title>
+   
+</head>
+<body>
+     <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <div class="user-avatar" title="Perfil de Usuario">
+                <img src="../img/logo.PNG" alt="Usuario" id="userAvatar">
+                <div class="user-status"></div>
+            </div>
+
+            <div class="navbar-titles">
+                <a href="../html estudiantes/Carrusel2.html" class="navbar-title active">Menu</a>
+                <a href="../html estudiantes/verificación.html" class="navbar-title">Login</a>
+                <a href="../Niveles/menunivel.html" class="navbar-title">Carrusel</a>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <button class="menu-toggle" id="menuToggle">
+                <div class="menu-dot"></div>
+                <div class="menu-dot"></div>
+                <div class="menu-dot"></div>
+            </button>
+        </div>
+
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a href="#" class="dropdown-item">Cookie fish🐟 +2</a>
+            <a href="#" class="dropdown-item">Configuración⚙️</a>
+            <a href="../Perfil/index.html" class="dropdown-item">Perfil👤</a>
+            <a href="../html estudiantes/verificación.html" class="dropdown-item">Cerrar Sesión🔚</a>
+            <a href="../html estudiantes/Adoptame.html" class="dropdown-item">¡Adopta!🐈 </a>
+        </div>
+    </nav>
+
+    <div style="padding: 20px; color: white; text-align: center;">
+    </div>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        const userAvatar = document.getElementById('userAvatar');
+        const navbarTitles = document.querySelectorAll('.navbar-title');
+
+        // Efecto de scroll en navbar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle menú desplegable
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', (e) => {
+            if (!navbar.contains(e.target)) {
+                dropdownMenu.classList.remove('active');
+            }
+        });
+
+        // Navegación activa
+        navbarTitles.forEach(title => {
+            title.addEventListener('click', (e) => {
+                e.preventDefault();
+                navbarTitles.forEach(t => t.classList.remove('active'));
+                title.classList.add('active');
+            });
+        });
+
+        // Funcionalidad del avatar
+        userAvatar.addEventListener('click', () => {
+
+            const img = document.createElement("img");
+            img.src = "/img/logo1..jpeg";
+            
+            const avatars = [
+                img,
+                '/img/logo2..jpeg',
+                '/img/logo3..jpeg',
+                '/img/logo4.jpeg',
+                '/img/logo5.jpeg',
+                '/img/logo6.jpeg'
+                
+            ];
+            const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
+            userAvatar.src = randomAvatar;
+            
+            userAvatar.parentElement.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                userAvatar.parentElement.style.transform = '';
+            }, 300);
+        });
+    </script>
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-image-wrapper">
+                <div class="avatar-counter" id="avatarCounter">Avatar 1/7</div>
+                <img id="profileImg" class="profile-image" 
+                     src="./img/1.jpg" 
+                     alt="Foto de perfil">
+                <div class="camera-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 15.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                        <path d="M20 5h-3.2L15 3H9L7.2 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 14H4V7h16v12z"/>
+                    </svg>
+                </div>
+            </div>
+            <p class="click-hint">👆 Haz clic para cambiar avatar</p>
+        </div>
+
+        <div class="user-info">
+            <h1 class="user-name">Usuario</h1>
+            <span class="badge">Usuario Verificado</span>
+
+            <div class="user-details">
+                <div class="detail-item">
+                    <span class="detail-label">Email:</span>
+                    <span class="detail-value">usuario@josegalan.edu.co</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Contraseña:</span>
+                    <span class="detail-value"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Institución:</span>
+                    <span class="detail-value">Institucion educativa Jose Antonio Galan</span>
+                </div>
+               
+                <div class="detail-item">
+                    <span class="detail-label">Rol:</span>
+                    <span class="detail-value">Estudiante</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Array de 7 imágenes predeterminadas
+        const avatars = [
+            'img/1.jpg',
+            'img/2.jpg',
+            'img/3.jpg',
+            'img/4.jpg',
+            'img/5.jpg',
+            'img/6.jpg',
+
+        ];
+
+        const profileImg = document.getElementById('profileImg');
+        const avatarCounter = document.getElementById('avatarCounter');
+        let currentIndex = 0;
+
+        // Función para cambiar al siguiente avatar
+        function changeAvatar() {
+            // Agregar clase de animación
+            profileImg.classList.add('changing');
+
+            // Cambiar al siguiente avatar
+            currentIndex = (currentIndex + 1) % avatars.length;
+            
+            // Actualizar la imagen después de un breve delay
+            setTimeout(() => {
+                profileImg.src = avatars[currentIndex];
+                avatarCounter.textContent = `Avatar ${currentIndex + 1}/7`;
+            }, 150);
+
+            // Remover clase de animación
+            setTimeout(() => {
+                profileImg.classList.remove('changing');
+            }, 300);
+        }
+
+        // Evento de clic en la foto de perfil
+        profileImg.addEventListener('click', changeAvatar);
+
+        // También permitir cambio con teclado (tecla Espacio) para accesibilidad
+        profileImg.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                changeAvatar();
+            }
+        });
+
+        // Hacer la imagen enfocable para accesibilidad
+        profileImg.setAttribute('tabindex', '0');
+    </script>
+</body>
+</html>

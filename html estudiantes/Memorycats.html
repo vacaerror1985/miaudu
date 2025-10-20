@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Cats - Miaudu Education</title>
+    <link rel="stylesheet" href="../estilos/Memorycats.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="back-button" onclick="goBack()">← Volver</div>
+            <h1>🐱 MEMORY CATS 🐾</h1>
+            <p>¡Encuentra las parejas de palabras en inglés!</p>
+        </header>
+
+        <!-- Panel de información -->
+        <div class="info-panel">
+            <div class="info-box">
+                <span class="label">Movimientos:</span>
+                <span class="value" id="moves">0</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Parejas:</span>
+                <span class="value" id="pairs">0/8</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Tiempo:</span>
+                <span class="value" id="timer">0:00</span>
+            </div>
+        </div>
+
+        <!-- Tablero de juego -->
+        <div class="game-board" id="gameBoard"></div>
+
+        <!-- Botón reiniciar -->
+        <button class="restart-button" onclick="restartGame()">🔄 Reiniciar Juego</button>
+
+        <!-- Modal de victoria -->
+        <div class="modal" id="winModal">
+            <div class="modal-content">
+                <div class="cat-celebration">🎉🐱🎉</div>
+                <h2>¡FELICIDADES!</h2>
+                <p>¡Has completado el juego!</p>
+                <div class="stats">
+                    <p>⏱️ Tiempo: <span id="finalTime"></span></p>
+                    <p>🔢 Movimientos: <span id="finalMoves"></span></p>
+                </div>
+                <button class="modal-button" onclick="restartGame()">Jugar de Nuevo</button>
+                <button class="modal-button secondary" onclick="goBack()">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/Memorycats.js"></script>
+</body>
+</html>

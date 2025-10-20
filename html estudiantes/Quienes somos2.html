@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quiénes Somos?</title>
+    <link rel="stylesheet" href="../estilos/Quienes somos2.css">
+    <link rel="stylesheet" href="../estilos/navbar.css">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <div class="user-avatar" title="Perfil de Usuario">
+                <img src="../img/logo.PNG" alt="Usuario" id="userAvatar">
+                <div class="user-status"></div>
+            </div>
+
+            <div class="navbar-titles">
+                <a href="#" class="navbar-title active">Menu</a>
+                <a href="#" class="navbar-title">Login</a>
+                <a href="#" class="navbar-title">Carrusel</a>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <button class="menu-toggle" id="menuToggle">
+                <div class="menu-dot"></div>
+                <div class="menu-dot"></div>
+                <div class="menu-dot"></div>
+            </button>
+        </div>
+
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a href="#" class="dropdown-item">Cookie fish🐟 +2</a>
+            <a href="#" class="dropdown-item">Configuración⚙️</a>
+            <a href="#" class="dropdown-item">Perfil👤</a>
+            <a href="#" class="dropdown-item">Cerrar Sesión🔚</a>
+            <a href="../html estudiantes/Adoptame.html" class="dropdown-item">¡Adopta!🐈 </a>
+        </div>
+    </nav>
+
+    <div style="padding: 20px; color: white; text-align: center;">
+    </div>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        const userAvatar = document.getElementById('userAvatar');
+        const navbarTitles = document.querySelectorAll('.navbar-title');
+
+        // Efecto de scroll en navbar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle menú desplegable
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', (e) => {
+            if (!navbar.contains(e.target)) {
+                dropdownMenu.classList.remove('active');
+            }
+        });
+
+        // Navegación activa
+        navbarTitles.forEach(title => {
+            title.addEventListener('click', (e) => {
+                e.preventDefault();
+                navbarTitles.forEach(t => t.classList.remove('active'));
+                title.classList.add('active');
+            });
+        });
+
+        // Funcionalidad del avatar
+        userAvatar.addEventListener('click', () => {
+
+            const img = document.createElement("img");
+            img.src = "img/logo1..jpeg";
+            
+            const avatars = [
+                img,
+                'img/logo2..jpeg',
+                'img/logo3..jpeg',
+                'img/logo4..jpeg',
+                'img/logo5..jpeg',
+                'img/logo6..jpeg',
+                
+            ];
+            const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
+            userAvatar.src = randomAvatar;
+            
+            userAvatar.parentElement.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                userAvatar.parentElement.style.transform = '';
+            }, 300);
+        });
+    </script>
+    <header class="hero">
+        <h1 class="hero-title">¿Quiénes Somos?</h1>
+        <p class="hero-subtitle">Conoce al equipo de trabajo de Miaudu Education</p>
+    </header>
+
+    <main class="container">
+        <section class="team-grid">
+            <article class="team-card" data-member="1">
+                <div class="card-image">
+                    <img src="../img/meli.jpg" alt="Melissa Sánchez" class="member-photo">
+                    <div class="card-overlay">
+                        <h2 class="member-name">Melissa Sánchez Lozano</h2>
+                        <span class="member-role">Directora de diseño y estructuración</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p class="member-description">
+                        Con más de x años de experiencia en diseño y estrategia creativa, Melissa lidera nuestro equipo con una visión innovadora. Su pasión por crear experiencias únicas ha sido clave en el éxito de nuestros proyectos más ambiciosos.
+                    </p>
+                    <div class="member-skills">
+                        <span class="skill-tag">Diseño web</span>
+                        <span class="skill-tag">Estrategia</span>
+                        <span class="skill-tag">Liderazgo</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="team-card" data-member="2">
+                <div class="card-image">
+                    <img src="../img/jeremy.jpg" alt="Jeremy Garcia" class="member-photo">
+                    <div class="card-overlay">
+                        <h2 class="member-name">Jeremy Garcia</h2>
+                        <span class="member-role">Desarrollador de estructura y diseño</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p class="member-description">
+                        Jeremy es el cerebro técnico detrás de nuestras soluciones digitales. Su expertise en múltiples tecnologías y su enfoque en la calidad del código garantizan que cada proyecto sea robusto y escalable.
+                    </p>
+                    <div class="member-skills">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Style Css</span>
+                        <span class="skill-tag">Index Html</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="team-card" data-member="3">
+                <div class="card-image">
+                    <img src="../img/yop.jpg" alt="Aranza Saavedra" class="member-photo">
+                    <div class="card-overlay">
+                        <h2 class="member-name">Aranza Saavedra</h2>
+                        <span class="member-role">Especialista en Marketing y estructuración</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p class="member-description">
+                        Aranza transforma ideas en estrategias de marketing exitosas. Su comprensión profunda del comportamiento del usuario y las tendencias digitales impulsa el crecimiento de nuestros beneficiarios.
+                    </p>
+                    <div class="member-skills">
+                        <span class="skill-tag">Marketing Digital</span>
+                        <span class="skill-tag">Analitica</span>
+                        <span class="skill-tag">Estructuración</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Tarjeta interactiva de Miaudu -->
+        <section class="miaudu-section">
+            <article class="miaudu-card">
+                <div class="miaudu-content">
+                    <div class="miaudu-text">
+                        <h2 class="miaudu-title">¿Qué es Miaudu?</h2>
+                        <p class="miaudu-description">
+                          
+                        </p>
+                        <p class="miaudu-description">
+                         Trabajamos mano a mano con nuestros compañeros para crear soluciones que no solo cumplan expectativas, sino que las superen, estableciendo nuevos estándares en la industria digital.
+                        </p>
+                        <button class="discover-btn" onclick="toggleMiauduDetails()">
+                            <span class="btn-text">Descubre más</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </div>
+                    <div class="miaudu-image">
+                        <img src="../img/logo.PNG" alt="Equipo trabajando" class="miaudu-photo">
+                        <div class="image-decoration"></div>
+                    </div>
+                </div>
+                <div class="miaudu-details" id="miauduDetails">
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <h3>🎨 Creatividad</h3>
+                            <p>Diseños únicos que capturan la esencia de Miaudu para un aprendizaje más ameno.</p>
+                        </div>
+                        <div class="detail-item">
+                            <h3>⚡ Tecnología</h3>
+                            <p>Desarrollo con las últimas tecnologías del mercado exclusivamente para nuestros usuarios.</p>
+                        </div>
+                        <div class="detail-item">
+                            <h3>📊 Resultados</h3>
+                            <p>Estrategias basadas en datos para maximizar el uso de la aplicación por parte de los beneficiados.</p>
+                        </div>
+                        <div class="detail-item">
+                            <h3>🤝 Colaboración</h3>
+                            <p>Trabajo en equipo para alcanzar objetivos comunes y abarcar las necesidades de los interesados.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Nuestro Equipo. Creando el futuro juntos miaudu_education@gmail.com</p>
+    </footer>
+
+    <script src="../js/Quienes somos2.js"></script>
+</body>
+</html>

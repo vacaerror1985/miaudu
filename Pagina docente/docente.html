@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="docente.css">
+    <title>Sistema de Estudiantes</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="menu-container">
+            <button class="menu-button" id="menuBtn">⋮</button>
+            <div class="dropdown-menu" id="dropdownMenu">
+                <div class="dropdown-item active-page" data-page="estudiantes">6°1</div>
+                <div class="dropdown-item" data-page="profesores">6°2</div>
+                <div class="dropdown-item" data-page="cursos">6°3</div>
+                <div class="dropdown-item logout-item" id="logoutBtn">Cerrar Sesión</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Página de Estudiantes -->
+        <div class="page-content active" id="page-estudiantes">
+            <h1>Estudiantes 6°1</h1>
+            <div class="table-container">
+                <table id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>institucion</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Puntaje</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Página de Profesores -->
+        <div class="page-content" id="page-profesores">
+            <h1>Estudiantes 6°2</h1>
+            <div class="table-container">
+                <table id="teachersTable">
+                    <thead>
+                        <tr>
+                            <th>institucion</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Puntaje</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teachersBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Página de Cursos -->
+        <div class="page-content" id="page-cursos">
+            <h1>Estudiantes 6°3</h1>
+            <div class="table-container">
+                <table id="coursesTable">
+                   <thead>
+                        <tr>
+                            <th>institucion</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Puntaje</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coursesBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo
+        const data = {
+            estudiantes: [
+                { id: 1, nombre: 'María García', edad: 20, carrera: 'Ingeniería de Sistemas' },
+                { id: 2, nombre: 'Juan Pérez', edad: 22, carrera: 'Medicina' },
+                { id: 3, nombre: 'Ana López', edad: 19, carrera: 'Derecho'},
+                { id: 4, nombre: 'Carlos Rodríguez', edad: 21, carrera: 'Arquitectura' },
+                { id: 5, nombre: 'Laura Martínez', edad: 23, carrera: 'Ingeniería Civil' }
+            ],
+            profesores: [
+                { id: 1, nombre: 'Dr. Roberto Sánchez', departamento: 'Ingeniería', especialidad: 'Sistemas' },
+                { id: 2, nombre: 'Dra. Patricia Torres', departamento: 'Medicina', especialidad: 'Cardiología' },
+                { id: 3, nombre: 'Dr. Miguel Ángel Ruiz', departamento: 'Derecho', especialidad: 'Penal' },
+                { id: 4, nombre: 'Arq. Sofia Jiménez', departamento: 'Arquitectura', especialidad: 'Urbanismo' }
+            ],
+            cursos: [
+                { codigo: 'IS-101', nombre: 'Programación I', creditos: 4, profesor: 'Dr. Roberto Sánchez' },
+                { codigo: 'MED-201', nombre: 'Anatomía Humana', creditos: 6, profesor: 'Dra. Patricia Torres' },
+                { codigo: 'DER-150', nombre: 'Derecho Constitucional', creditos: 3, profesor: 'Dr. Miguel Ángel Ruiz' },
+                { codigo: 'ARQ-180', nombre: 'Diseño Urbano', creditos: 5, profesor: 'Arq. Sofia Jiménez'}
+            ]
+        };
+
+        // Renderizar tablas
+        function renderStudents() {
+            const tbody = document.getElementById('studentsBody');
+            tbody.innerHTML = data.estudiantes.map(student => `
+            <tr onclick="window.location.href='perfil.html?tipo=estudiante&id=${student.id}'">
+    
+                    <td>${student.id}</td>
+                    <td>${student.nombre}</td>
+                    <td>${student.edad}</td>
+                    <td>${student.carrera}</td>
+            
+            `).join('');
+        }
+
+        function renderTeachers() {
+            const tbody = document.getElementById('teachersBody');
+            tbody.innerHTML = data.profesores.map(teacher => `
+                <tr onclick="window.location.href='perfil.html?tipo=estudiante&id=${teacher.id}'">
+                    <td>${teacher.id}</td>
+                    <td>${teacher.nombre}</td>
+                    <td>${teacher.departamento}</td>
+                    <td>${teacher.especialidad}</td>
+
+                
+            `).join('');
+        }
+
+        function renderCourses() {
+            const tbody = document.getElementById('coursesBody');
+            tbody.innerHTML = data.cursos.map(course => `
+                <tr onclick="window.location.href='perfil.html?tipo=estudiante&id=${course.id}'">
+                    <td>${course.codigo}</td>
+                    <td>${course.nombre}</td>
+                    <td>${course.creditos}</td>
+                    <td>${course.profesor}</td>
+                
+            
+            `).join('');
+        }
+
+        // Manejo del menú desplegable
+        const menuBtn = document.getElementById('menuBtn');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', () => {
+            dropdownMenu.classList.remove('active');
+        });
+
+        // Prevenir que el menú se cierre al hacer clic dentro de él
+        dropdownMenu.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+
+        // Cambio de página
+        const dropdownItems = document.querySelectorAll('.dropdown-item');
+        
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const page = item.getAttribute('data-page');
+
+                // Si es el botón de cerrar sesión
+                if (item.id === 'logoutBtn') {
+                    if (confirm('¿Estás seguro de que deseas cerrar sesión?')) {
+                        alert('Sesión cerrada exitosamente');
+                        // Aquí podrías redirigir a una página de login
+                        // window.location.href = 'login.html';
+                    }
+                    dropdownMenu.classList.remove('active');
+                    return;
+                }
+                
+                
+                // Ocultar todas las páginas
+                document.querySelectorAll('.page-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Mostrar página seleccionada
+                document.getElementById(`page-${page}`).classList.add('active');
+                
+                // Actualizar estado activo en el menú
+                dropdownItems.forEach(i => i.classList.remove('active-page'));
+                item.classList.add('active-page');
+                
+                // Cerrar menú
+                dropdownMenu.classList.remove('active');
+            });
+        });
+
+        // Inicializar tablas
+        renderStudents();
+        renderTeachers();
+        renderCourses();
+
+         
+    </script>
+</body>
+</html>

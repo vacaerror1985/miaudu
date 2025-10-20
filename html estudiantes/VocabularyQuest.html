@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Quest - Miaudu Education</title>
+    <link rel="stylesheet" href="../estilos/VocabularyQuest.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="back-button" onclick="goBack()">← Volver</div>
+            <h1>🗺️ VOCABULARY QUEST 🐈‍⬛</h1>
+            <p>¡Explora y completa desafíos de vocabulario avanzado!</p>
+        </header>
+
+        <!-- Panel de información -->
+        <div class="info-panel">
+            <div class="info-box">
+                <span class="label">Nivel:</span>
+                <span class="value" id="currentLevel">1</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Puntos:</span>
+                <span class="value" id="score">0</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Vidas:</span>
+                <span class="value" id="lives">💚💚💚</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Gemas:</span>
+                <span class="value" id="gems">💎 0</span>
+            </div>
+        </div>
+
+        <!-- Mapa de aventura -->
+        <div class="adventure-map" id="adventureMap">
+            <div class="cat-explorer" id="catExplorer">🐈‍⬛</div>
+            <div class="path-container" id="pathContainer">
+                <!-- Los niveles se generarán dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Área de desafío -->
+        <div class="challenge-area" id="challengeArea" style="display: none;">
+            <div class="challenge-header">
+                <h2 id="challengeTitle">Desafío de Vocabulario</h2>
+                <div class="challenge-type" id="challengeType"></div>
+            </div>
+
+            <div class="challenge-content" id="challengeContent">
+                <!-- El contenido del desafío se generará dinámicamente -->
+            </div>
+
+            <div class="challenge-options" id="challengeOptions">
+                <!-- Las opciones se generarán dinámicamente -->
+            </div>
+
+            <div class="challenge-feedback" id="challengeFeedback"></div>
+
+            <button class="next-level-btn" id="nextLevelBtn" onclick="nextLevel()" style="display: none;">
+                Continuar Aventura →
+            </button>
+        </div>
+
+        <!-- Botón de inicio -->
+        <button class="start-quest-btn" id="startQuestBtn" onclick="startQuest()">
+            🗺️ Comenzar Aventura
+        </button>
+
+        <!-- Modal de Game Over -->
+        <div class="modal" id="gameOverModal">
+            <div class="modal-content">
+                <div class="cat-defeat">😿💔</div>
+                <h2>AVENTURA TERMINADA</h2>
+                <p>¡No te rindas, explorador!</p>
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-label">Puntuación Final</span>
+                        <span class="stat-value" id="finalScore">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🗺️</span>
+                        <span class="stat-label">Nivel Alcanzado</span>
+                        <span class="stat-value" id="finalLevel">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">💎</span>
+                        <span class="stat-label">Gemas Colectadas</span>
+                        <span class="stat-value" id="finalGems">0</span>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-button" onclick="restartGame()">🔄 Reintentar</button>
+                    <button class="modal-button secondary" onclick="goBack()">← Volver al Menú</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Victoria -->
+        <div class="modal" id="victoryModal">
+            <div class="modal-content">
+                <div class="cat-victory">🎉🐈‍⬛👑</div>
+                <h2>¡AVENTURA COMPLETADA!</h2>
+                <p>¡Eres un maestro del vocabulario!</p>
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-label">Puntuación Final</span>
+                        <span class="stat-value" id="victoryScore">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-label">Niveles Completados</span>
+                        <span class="stat-value">10/10</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">💎</span>
+                        <span class="stat-label">Gemas Totales</span>
+                        <span class="stat-value" id="victoryGems">0</span>
+                    </div>
+                </div>
+                <div class="victory-message">
+                    🌟 ¡FELICIDADES! ¡Has completado toda la aventura! 🌟
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-button" onclick="restartGame()">🔄 Jugar de Nuevo</button>
+                    <button class="modal-button secondary" onclick="goBack()">← Volver al Menú</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/VocabularyQuest.js"></script>
+</body>
+</html>

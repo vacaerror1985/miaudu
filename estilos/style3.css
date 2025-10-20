@@ -1,0 +1,323 @@
+/* ===== ESTILO GENERAL ===== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+  color: #333;
+  overflow-x: hidden;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+/* ===== HEADER ===== */
+.header-nivel {
+  margin-top: 110px;
+  text-align: center;
+  color: #6a11cb;
+  background: linear-gradient(135deg, #fce1ff, #e1f0ff);
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 700px;
+  margin: 110px auto 40px auto;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.header-nivel h1 {
+  font-size: 2em;
+  margin: 0;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+.level-content {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.level-content h2 {
+  font-size: 1.8em;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+/* ===== CONTENEDOR DE ESFERAS ===== */
+.container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 80px;
+}
+
+.esfera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.esfera:hover {
+  transform: scale(1.08);
+}
+
+.bola {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  border: 3px solid white;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#e1 {
+  background: linear-gradient(135deg, #ffb6c1, #a6c1ee);
+}
+
+#e2 {
+  background: linear-gradient(135deg, #c9a7ff, #ffd6e0);
+}
+
+#e3 {
+  background: linear-gradient(135deg, #a6c1ee, #fbc2eb);
+}
+
+.bola:hover {
+  transform: scale(1.15);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.texto {
+  margin-top: 10px;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #6a11cb;
+  text-transform: capitalize;
+  transition: color 0.3s ease;
+}
+
+.texto:hover {
+  color: #ff66b2;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  background: #c9a7ff;
+  color: white;
+  padding: 15px;
+  font-weight: 500;
+  border-top: 3px solid rgba(255,255,255,0.4);
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bola {
+    width: 100px;
+    height: 100px;
+  }
+
+  .texto {
+    font-size: 1em;
+  }
+}
+/* ===== SECCIÓN FELICIDADES (Compacta y alineada) ===== */
+.seccion-felicidades {
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  padding: 25px 40px;
+  border-top: 3px solid rgba(255,255,255,0.6);
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container-felicidades {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Imagen del gato */
+.happy-cat {
+  width: 200px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+}
+
+/* Texto central */
+.texto-felicidades {
+  flex: 1;
+  text-align: center;
+  min-width: 200px;
+}
+
+.congrats-text {
+  font-size: 1.8em;
+  color: #6a11cb;
+  margin-bottom: 5px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.mensaje {
+  color: #333;
+  font-size: 1em;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Botón Next */
+.next-button {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border: none;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1em;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.next-button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+}
+
+/* Animación flotante */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 700px) {
+  .container-felicidades {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .happy-cat {
+    width: 100px;
+  }
+
+  .next-button {
+    margin-top: 15px;
+  }
+}
+
+/* ===== SECCIÓN MALO (Respuesta incorrecta - estilo MIAUDU) ===== */
+.seccion-malo {
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee); /* 💜 Mismo fondo suave */
+  padding: 25px 40px;
+  border-top: 3px solid rgba(255,255,255,0.6);
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 90px;
+  border-radius: 40px 40px 0 0;
+}
+
+.container-malo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Imagen del gato triste */
+.sad-cat {
+  width: 200px;
+  animation: floatSad 3s ease-in-out infinite;
+  filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+}
+
+/* Texto central */
+.texto-malo {
+  flex: 1;
+  text-align: center;
+  min-width: 200px;
+}
+
+.malo-text {
+  font-size: 1.8em;
+  color: #6a11cb; /* 💜 tono violeta coherente */
+  margin-bottom: 5px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.mensaje-malo {
+  color: #333;
+  font-size: 1em;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Botón de reintento */
+.retry-button {
+  background: linear-gradient(135deg, #6a11cb, #2575fc); /* 💙 igual que el botón Next */
+  border: none;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1em;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.retry-button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+}
+
+/* Animación flotante del gato triste */
+@keyframes floatSad {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px) rotate(-2deg); }
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .container-malo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .sad-cat {
+    width: 140px;
+  }
+
+  .retry-button {
+    margin-top: 15px;
+  }
+}

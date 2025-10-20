@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Goals</title>
+    <link rel="stylesheet" href="../estilos/metas.css">
+    <link rel="stylesheet" href="../estilos/navbar.css">
+</head>
+<body>
+
+   <nav class="navbar" id="navbar">
+        <div class="navbar-left">
+            <div class="user-avatar" title="Perfil de Usuario">
+                <img src="../img/logo.PNG" alt="Usuario" id="userAvatar">
+                <div class="user-status"></div>
+            </div>
+
+            <div class="navbar-titles">
+                <a href="#" class="navbar-title active">Menu</a>
+                <a href="#" class="navbar-title">Login</a>
+                <a href="#" class="navbar-title">Carrusel</a>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <button class="menu-toggle" id="menuToggle">
+                <div class="menu-dot"></div>
+                <div class="menu-dot"></div>
+                <div class="menu-dot"></div>
+            </button>
+        </div>
+
+        <div class="dropdown-menu" id="dropdownMenu">
+            <a href="#" class="dropdown-item">Cookie fish🐟 +2</a>
+            <a href="#" class="dropdown-item">Configuración⚙️</a>
+            <a href="../Perfil/index.html" class="dropdown-item">Perfil👤</a>
+            <a href="#" class="dropdown-item">Cerrar Sesión🔚</a>
+            <a href="../html estudiantes/Adoptame.html" class="dropdown-item">¡Adopta!🐈 </a>
+        </div>
+    </nav>
+
+    <div style="padding: 20px; color: white; text-align: center;">
+    </div>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        const userAvatar = document.getElementById('userAvatar');
+        const navbarTitles = document.querySelectorAll('.navbar-title');
+
+        // Efecto de scroll en navbar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle menú desplegable
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic fuera
+        document.addEventListener('click', (e) => {
+            if (!navbar.contains(e.target)) {
+                dropdownMenu.classList.remove('active');
+            }
+        });
+
+        // Navegación activa
+        navbarTitles.forEach(title => {
+            title.addEventListener('click', (e) => {
+                e.preventDefault();
+                navbarTitles.forEach(t => t.classList.remove('active'));
+                title.classList.add('active');
+            });
+        });
+
+        // Funcionalidad del avatar
+        userAvatar.addEventListener('click', () => {
+
+            const img = document.createElement("img");
+            img.src = "img/logo1..jpeg";
+            
+            const avatars = [
+                img,
+                'img/logo2..jpeg',
+                'img/logo3..jpeg',
+                'img/logo4..jpeg',
+                'img/logo5..jpeg',
+                'img/logo6..jpeg',
+                
+            ];
+            const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
+            userAvatar.src = randomAvatar;
+            
+            userAvatar.parentElement.style.transform = 'rotate(360deg)';
+            setTimeout(() => {
+                userAvatar.parentElement.style.transform = '';
+            }, 300);
+        });
+    </script>
+
+
+    <div class="container">
+        <div class="header">
+            <h1>🎯Your Goals</h1>
+            <p>Escribe tus metas y cúmplelas para recibir una recompensa</p>
+        </div>
+
+        <div class="months-grid" id="monthsGrid"></div>
+    </div>
+
+    <div class="modal" id="goalModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <h2 id="modalTitle">Enero</h2>
+            
+            <div class="preset-goals">
+                <h4>📋 Metas Sugeridas:</h4>
+                <div class="preset-list">
+                    <span class="preset-item" onclick="selectPreset('Hacer ejercicios de lectura 3 veces por semana')">🏃Disciplina</span>
+                    <span class="preset-item" onclick="selectPreset('Ordenar correctamente 5 textos')">📚 Ordenar</span>
+                    <span class="preset-item" onclick="selectPreset('Aprender el significado de 2 verbos')">🎓 Aprender</span>
+                    <span class="preset-item" onclick="selectPreset('Completar 3 niveles sin ningún error')"> ❌ 0 Errores</span>
+                    <span class="preset-item" onclick="selectPreset('Practicar 3 veces al día')">💍Compromiso</span>
+                    <span class="preset-item" onclick="selectPreset('Lograr una racha de 2 semanas')"> 🔥 Racha</span>
+                </div>
+            </div>
+
+            <form id="goalForm">
+                <div class="form-group">
+                    <label>📝 Descripción de tu meta:</label>
+                    <textarea id="goalDescription" rows="3" required placeholder="Describe tu meta aquí..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>📅 Fecha de inicio:</label>
+                    <input type="date" id="startDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>⏰ Fecha límite:</label>
+                    <input type="date" id="endDate" required>
+                </div>
+
+                <button type="submit" class="btn">✨ Crear Meta</button>
+            </form>
+
+            <div class="goal-list" id="goalList"></div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <h4>🔔 Recordatorio de Meta</h4>
+        <p id="notificationText"></p>
+    </div>
+
+    <script src="../js/Metas.js"></script>
+</body>
+</html>
+           

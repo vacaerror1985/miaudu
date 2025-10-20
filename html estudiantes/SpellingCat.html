@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spelling Cat - Miaudu Education</title>
+    <link rel="stylesheet" href="../estilos/SpellingCat.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="back-button" onclick="goBack()">← Volver</div>
+            <h1>⌨️ SPELLING CAT 🐱</h1>
+            <p>¡Escucha y escribe correctamente antes de que se acabe el tiempo!</p>
+        </header>
+
+        <!-- Panel de información -->
+        <div class="info-panel">
+            <div class="info-box">
+                <span class="label">Palabra:</span>
+                <span class="value" id="wordNumber">1/15</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Puntos:</span>
+                <span class="value" id="score">0</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Racha:</span>
+                <span class="value" id="streak">🔥 0</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Tiempo:</span>
+                <span class="value" id="timer">30</span>
+            </div>
+        </div>
+
+        <!-- Gatito profesor -->
+        <div class="cat-teacher">
+            <div class="cat-avatar">🐱📝</div>
+            <div class="speech-bubble" id="catSpeech">
+                ¡Presiona "Escuchar" para comenzar!
+            </div>
+        </div>
+
+        <!-- Área de escritura -->
+        <div class="spelling-area">
+            <button class="listen-btn" id="listenBtn" onclick="playWord()">
+                🔊 Escuchar Palabra
+            </button>
+            
+            <div class="word-display" id="wordDisplay">
+                _ _ _ _ _
+            </div>
+
+            <input 
+                type="text" 
+                id="spellingInput" 
+                class="spelling-input" 
+                placeholder="Escribe la palabra aquí..."
+                maxlength="20"
+            >
+
+            <div class="button-group">
+                <button class="action-btn check" onclick="checkSpelling()">
+                    ✅ Verificar
+                </button>
+                <button class="action-btn hint" onclick="showHint()">
+                    💡 Pista
+                </button>
+                <button class="action-btn skip" onclick="skipWord()">
+                    ⏭️ Saltar
+                </button>
+            </div>
+
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <!-- Botón de inicio -->
+        <button class="start-game-btn" id="startGameBtn" onclick="startGame()">
+            ▶️ Comenzar Juego
+        </button>
+
+        <!-- Modal de resultados -->
+        <div class="modal" id="resultsModal">
+            <div class="modal-content">
+                <div class="cat-final">🎉🐱📚</div>
+                <h2>¡JUEGO COMPLETADO!</h2>
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-label">Puntuación Final</span>
+                        <span class="stat-value" id="finalScore">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-label">Palabras Correctas</span>
+                        <span class="stat-value" id="correctWords">0/15</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-label">Racha Máxima</span>
+                        <span class="stat-value" id="maxStreak">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">📊</span>
+                        <span class="stat-label">Precisión</span>
+                        <span class="stat-value" id="accuracy">0%</span>
+                    </div>
+                </div>
+                <div class="performance-message" id="performanceMessage"></div>
+                <div class="modal-buttons">
+                    <button class="modal-button" onclick="restartGame()">🔄 Jugar de Nuevo</button>
+                    <button class="modal-button secondary" onclick="goBack()">← Volver al Menú</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/SpellingCat.js"></script>
+</body>
+</html>

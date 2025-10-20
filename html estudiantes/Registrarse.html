@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Miaudu Education</title>
+    <link rel="stylesheet" href="../estilos/Registrarse.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="registration-container">
+            <div class="registration-card">
+                <div class="card-header">
+                    <h2>Crear Cuenta</h2>
+                    <p>Únete a un mejor aprenizaje con Miaudu</p>
+                </div>
+                
+                <form id="registrationForm" class="registration-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Crear contraseña</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="institucion"> Selecciona la Institución Educativa</label>
+                        <div class="custom-select">
+                            <select id="institucion" name="institucion" required>
+                                <option value="">Selecciona tu institución</option>
+                                <option value="IE-GABRIEL-RESTREPO-MORENO">INSTITUCIÓN EDUCATIVA GABRIEL RESTREPO MORENO</option>
+                                <option value="instituto-tecnologico">INSTITUCIÓN EDUCATIVA MARÍA DE LOS ÁNGELES CANO</option>
+                                <option value="colegio-san-martin">INSTITUCIÓN EDUCATIVA LA SALLE</option>
+                                <option value="escuela-primaria-bolivar">INSTITUCIÓN EDUCATIVA JOSÉ ANTONIO GALÁN</option>
+                                <option value="liceo-moderno">INSTITUCIÓN EDUCATIVA LAS NIEVES</option>
+                                <option value="universidad-pedagogica">INSTITUCIÓN EDUCATIVA JOSÉ ROBERTO VÁSQUEZ</option>
+                                <option value="instituto-bilingue">INSTITUCIÓN EDUCATIVA FÉ Y ALEGRÍA</option>
+                                <option value="colegio-tecnico">INSTITUCIÓN EDUCATIVA JUAN DE LA CRUZ POSADA</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tipoUsuario">¿Cómo quieres ingresar hoy?</label>
+                        <div class="custom-select">
+                            <select id="tipoUsuario" name="tipoUsuario" required>
+                                <option value="">Selecciona tu rol</option>
+                                <option value="docente">DOCENTE</option>
+                                <option value="estudiante">ESTUDIANTE</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Nuevo campo de grado (oculto por defecto) -->
+<div class="form-group" id="gradoGroup" style="display: none;">
+    <label for="grado">Selecciona tu grado</label>
+    <div class="custom-select">
+        <select id="grado" name="grado">
+            <option value="">Selecciona un grado</option>
+            <option value="1"> Grado 6°1</option>
+            <option value="2"> Grado 6°2</option>
+            <option value="3"> Grado 6°3</option>
+        </select>
+    </div>
+</div>
+                    
+                    <button type="submit" class="create-account-btn"><a href="Carrusel2.html">Crear cuenta</a></button>
+                </form>
+            </div>
+            
+            <div class="login-link">
+               <button>
+                   <a href="verificación.html" >Iniciar sesión</a>
+               </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/Registrarse.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIAUDU | Menú Nivel - Pasado Simple</title>
+  <link rel="stylesheet" href="../estilos/navbar.css">
+  <link rel="stylesheet" href="menunivel.css">
+</head>
+
+<body>
+  <!-- ===== NAVBAR ORIGINAL ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-left">
+      <div class="user-avatar" title="Perfil de Usuario">
+        <img src="../img/logo.PNG" alt="Usuario" id="userAvatar">
+        <div class="user-status"></div>
+      </div>
+
+      <div class="navbar-titles">
+        <a href="../Carrusel2.html" class="navbar-title active">Menú</a>
+        <a href="../Registrarse.html" class="navbar-title">Login</a>
+                <a href="../html estudiantes/Carrusel2.html" class="navbar-title">Carrusel</a>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <button class="menu-toggle" id="menuToggle">
+        <div class="menu-dot"></div>
+        <div class="menu-dot"></div>
+        <div class="menu-dot"></div>
+      </button>
+    </div>
+
+    <div class="dropdown-menu" id="dropdownMenu">
+      <a href="#" class="dropdown-item">Cookie fish🐟 +2</a>
+      <a href="#" class="dropdown-item">Configuración⚙️</a>
+      <a href="../Perfil.html" class="dropdown-item">Perfil👤</a>
+      <a href="#" class="dropdown-item">Cerrar Sesión🔚</a>
+      <a href="../html estudiantes/Adoptame.html" class="dropdown-item">¡Adopta!🐈</a>
+    </div>
+  </nav>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main class="content">
+    <section class="intro">
+      <h1> Nivel: El Pasado Simple (Simple Past)</h1>
+      <p>
+        El <strong>pasado simple</strong> se usa para hablar de acciones que 
+        <strong>ya ocurrieron</strong> en un momento específico del pasado.  
+        En inglés, se forma con el verbo en su forma pasada.
+      </p>
+    </section>
+
+    
+
+    <!-- ===== EXPLICACIÓN LLAMATIVA ===== -->
+    <section class="simple-past-section">
+      <h2> Explicación del Pasado Simple</h2>
+      <p>
+        En inglés, el <strong>Pasado Simple (Simple Past)</strong> se utiliza para hablar de
+        acciones terminadas en el pasado.  
+        Se puede usar con expresiones como <em>yesterday</em>, <em>last week</em>, 
+        <em>in 2020</em>, etc.
+      </p>
+
+      <div class="examples-container">
+        <div class="example-box">
+          <h3> Afirmativa</h3>
+          <p><strong>She played</strong> with her cat yesterday.</p>
+          <small>(Ella jugó con su gato ayer.)</small>
+        </div>
+
+        <div class="example-box">
+          <h3> Negativa</h3>
+          <p><strong>She didn’t play</strong> with her cat yesterday.</p>
+          <small>(Ella no jugó con su gato ayer.)</small>
+        </div>
+
+        <div class="example-box">
+          <h3> Interrogativa</h3>
+          <p><strong>Did she play</strong> with her cat yesterday?</p>
+          <small>(¿Jugó ella con su gato ayer?)</small>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <h4> Tip MIAUDU:</h4>
+        <p>
+          Los <strong>verbos regulares</strong> se forman agregando <code>-ed</code> 
+          (<em>walk → walked</em>), mientras que los 
+          <strong>verbos irregulares</strong> cambian completamente 
+          (<em>go → went</em>, <em>see → saw</em>).
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== TARJETAS DE NIVELES (tomadas del Carrusel principal) ===== -->
+    <section class="levels">
+      <h2>Selecciona tu nivel de práctica </h2>
+      <div class="level-cards">
+        <a href="./Level1.html" class="level-card">
+          <img src="../img/level 1.PNG.png" alt="Nivel 1">
+          <h3>Nivel 1</h3>
+          <p>Repaso de texto afirmativo.</p>
+        </a>
+
+        <a href="./Level2.html" class="level-card">
+          <img src="../img/level 2.PNG" alt="Nivel 2">
+          <h3>Nivel 2</h3>
+          <p>Repaso de texto negativo.</p>
+        </a>
+
+        <a href="./Level3.html" class="level-card">
+          <img src="../img/level 3.PNG" alt="Nivel 3">
+          <h3>Nivel 3</h3>
+          <p>Repaso de texto interrogativo.</p>
+        </a>
+      </div>
+    </section>
+
+<br>
+<br>
+  <footer class="footer">
+    <p>🐾 MIAUDU EDUCATION © 2025 | Aprende Jugando</p>
+  </footer>
+
+  <!-- Script del menú -->
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const dropdown = document.getElementById("dropdownMenu");
+
+    menuToggle.addEventListener("click", () => {
+      dropdown.classList.toggle("show");
+    });
+
+    window.addEventListener("click", (e) => {
+      if (!menuToggle.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>

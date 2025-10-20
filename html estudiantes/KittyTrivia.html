@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitty Trivia - Miaudu Education</title>
+    <link rel="stylesheet" href="../estilos/KittyTrivia.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="back-button" onclick="goBack()">← Volver</div>
+            <h1>❓ KITTY TRIVIA 🐱</h1>
+            <p>¡Responde correctamente y ayuda al gatito a subir!</p>
+        </header>
+
+        <!-- Panel de información -->
+        <div class="info-panel">
+            <div class="info-box">
+                <span class="label">Pregunta:</span>
+                <span class="value" id="questionNumber">1/15</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Puntos:</span>
+                <span class="value" id="score">0</span>
+            </div>
+            <div class="info-box">
+                <span class="label">Racha:</span>
+                <span class="value" id="streak">🔥 0</span>
+            </div>
+        </div>
+
+        <!-- Escalera del gatito -->
+        <div class="cat-ladder">
+            <div class="cat-character" id="catCharacter">😺</div>
+            <div class="ladder">
+                <div class="step"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+                <div class="step"></div>
+            </div>
+            <div class="trophy">🏆</div>
+        </div>
+
+        <!-- Área de preguntas -->
+        <div class="question-container">
+            <div class="question-box" id="questionBox">
+                <h2 id="questionText">Presiona "Comenzar" para iniciar</h2>
+            </div>
+
+            <!-- Opciones de respuesta -->
+            <div class="options-container" id="optionsContainer">
+                <!-- Las opciones se generarán dinámicamente -->
+            </div>
+
+            <!-- Feedback -->
+            <div class="feedback" id="feedback"></div>
+        </div>
+
+        <!-- Botones de control -->
+        <div class="control-buttons">
+            <button class="control-btn start" id="startBtn" onclick="startGame()">
+                ▶️ Comenzar
+            </button>
+            <button class="control-btn next" id="nextBtn" onclick="nextQuestion()" style="display: none;">
+                Siguiente Pregunta →
+            </button>
+        </div>
+
+        <!-- Modal de resultados -->
+        <div class="modal" id="resultsModal">
+            <div class="modal-content">
+                <div class="cat-celebration" id="catCelebration">🎉😺🎉</div>
+                <h2 id="modalTitle">¡JUEGO COMPLETADO!</h2>
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-label">Puntuación Final</span>
+                        <span class="stat-value" id="finalScore">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-label">Respuestas Correctas</span>
+                        <span class="stat-value" id="correctAnswers">0/15</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-label">Racha Máxima</span>
+                        <span class="stat-value" id="maxStreak">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">📊</span>
+                        <span class="stat-label">Precisión</span>
+                        <span class="stat-value" id="accuracy">0%</span>
+                    </div>
+                </div>
+                <div class="performance-message" id="performanceMessage"></div>
+                <div class="modal-buttons">
+                    <button class="modal-button" onclick="restartGame()">🔄 Jugar de Nuevo</button>
+                    <button class="modal-button secondary" onclick="goBack()">← Volver al Menú</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/KittyTrivia.js"></script>
+</body>
+</html>
